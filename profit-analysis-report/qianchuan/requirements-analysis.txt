@@ -1,0 +1,5 @@
+# 仅供正式分析。团队已有受控环境时沿用其依赖约束。
+pandas
+numpy
+mpmath
+matplotlib

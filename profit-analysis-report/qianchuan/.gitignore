@@ -1,0 +1,10 @@
+
+.venv/
+out/
+raw/
+data/
+.env
+*.local.*
+__pycache__/
+.pytest_cache/
+.DS_Store
