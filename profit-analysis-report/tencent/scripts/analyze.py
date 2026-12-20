@@ -3,7 +3,6 @@ import argparse
 import csv
 from collections import Counter, defaultdict
 from datetime import date, timedelta
-from html import escape
 import json
 from pathlib import Path
 import re
@@ -235,34 +234,22 @@ def analyze(source, subject, keyfrom, target, baseline, as_of):
 
 
 def bridge(data):
-    """用两个端点和三项贡献绘制矢量瀑布。"""
+    """按原始分组计数生成公共桥接图，再与业务侧分解核对。"""
     if not data["满完课分解"]:
         return None
-    base = data["总体"]["基准"]
-    now = data["总体"]["本期"]
-    s, f = data["满完课分解"]
-    start, end = [r["续报单"]*100/r["有效单"] for r in (base, now)]
-    delta = [s["结构pp"]+f["结构pp"], s["自身pp"], f["自身pp"]]
-    levels = [start]
-    for value in delta:
-        levels.append(levels[-1]+value)
-    low, high = min(0, *levels), max(1, *levels)
-    def pos(y):
-        return 350 - (y-low)*240/(high-low)
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">',
-           '<text x="28" y="42" font-size="25" fill="#172B4D">满完课占比与组内续报变化 · D0–13</text>']
-    names = ["基准", "占比变化", "满完课组内", "未满完课组内", "本期"]
-    for i,(a,b) in enumerate(zip([0]+levels[:3]+[0],levels+[end])):
-        x = i*194+45
-        y = pos(max(a,b))
-        label = f"{b:.2f}%" if i in (0,4) else f"{b-a:+.2f}pp"
-        fill = "#4A6FA5" if i in (0,4) else "#2E6B4F" if b>=a else "#C0563F"
-        svg.extend([f'<rect x="{x}" y="{y}" width="134" height="{abs(pos(a)-pos(b))}" fill="{fill}"/>',
-                    f'<text x="{x}" y="{y-15}" font-size="21" fill="{fill}">{escape(label)}</text>',
-                    f'<text x="{x}" y="402" font-size="21">{names[i]}</text>'])
-        if i<4:
-            svg.append(f'<line x1="{x+134}" x2="{x+194}" y1="{pos(b)}" y2="{pos(b)}" stroke="#667788"/>')
-    return "\n".join(svg+["</svg>"])
+    sys.path.insert(0, str(ROOT.parents[1]/"svg"))
+    from render import bridge as draw, completion
+    grouped = {r["满完课"]: r for r in data["单因素"]["满完课"]}
+    counts = [[grouped[g][period][metric] for g in (True, False)
+               for metric in ("有效单", "续报单")] for period in ("基准", "本期")]
+    payload = dict(type="tencent", period=f"截至 {data['截至日']} · 同期开课 D0–13",
+                   source="腾讯有效单 · 同期开课汇总", completion=counts)
+    _, _, parts, _ = completion(payload)
+    a, b = data["满完课分解"]
+    expected = [a["结构pp"]+b["结构pp"], a["自身pp"], b["自身pp"]]
+    if any(abs(v*100-e)>1e-8 for v, e in zip(parts, expected)):
+        raise ValueError("桥接图与分解不一致")
+    return draw(payload)
 
 
 def save(result, output):

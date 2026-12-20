@@ -1,5 +1,23 @@
 # 投放分析报告
 
+**本报告配图**　[公共 SVG 工具包](../svg/README.md) · [合成输入](../svg/examples/ad.json) · [完整流程](workflow/完整流程.md)
+
+先按同一归因时间取完整日的单量、消耗。分时与素材分组各自汇总回完整日总数，缺日断线，零单仍计消耗。账户摘要演练只有总数。缺日、时段或素材明细时，先补对应汇总，不能从总数反推分布。
+
+| 正文位置 | 文件 | 核验 |
+|---|---|---|
+| 2.2 日趋势 | `daily.svg` | 核首末日、缺日、未投与零单。左轴单量、右轴元/单。 |
+| 2.3 分时效率 | `hours.svg` | 按支付小时或互斥时段排序，橙柱看成交单量，蓝线看成交成本。 |
+| 4.2 素材类型 | `creative.svg` | 单量降序，保留消耗和成交成本。多标签先做互斥归类。 |
+
+在本模块目录试画一套，需 Python 3.9+，Windows 用 `py -3` 替换 `python3`。
+
+```sh
+python3 -B -X utf8 ../svg/render.py --input ../svg/examples/ad.json --output "../../ad-svg-01"
+```
+
+核对 416 单、15,566 元和 37.42 元。这里是独立的绘图练习，和本模块的业务脚本演练使用不同样本。重复运行请换新目录。
+
 [报告模板首页](../README.md) · [收益分析](../profit-analysis-report/README.md) · [折损分析](../loss-analysis-report/README.md)
 
 用千川全域直播的账户、计划、素材和直播数据，回答钱花在哪里、成本为何变化、下一步查什么。想查续报下滑、拆结构和自身效应，请用[收益分析模块](https://github.com/PMtfo/report-templates/tree/main/profit-analysis-report)。这里的收益模板只做投放后的放量评估。

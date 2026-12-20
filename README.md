@@ -9,7 +9,7 @@
 | 腾讯各类流量、账户和计划的续报表现如何？ | [📈 收益分析 · 腾讯](profit-analysis-report/tencent/README.md) | [新手指南](profit-analysis-report/tencent/START_HERE.md) | [腾讯模板](profit-analysis-report/tencent/templates/report.md) |
 | 哪些订单更容易退？问题发生在哪个环节？ | [📉 折损分析](loss-analysis-report/README.md) | [新手指南](loss-analysis-report/START_HERE.md) | [折损模板](loss-analysis-report/templates/折损分析报告-模板.md) |
 
-[完整入门](START_HERE.md) · [收益渠道选择](profit-analysis-report/README.md) · [Agent 执行说明](AGENTS.md) · [SSOT 来源和适用范围](docs/SSOT.md) · [下载完整 ZIP](https://github.com/PMtfo/report-templates/archive/refs/heads/main.zip)
+[公共 SVG 工具包](svg/README.md) · [完整入门](START_HERE.md) · [收益渠道选择](profit-analysis-report/README.md) · [Agent 执行说明](AGENTS.md) · [SSOT 来源和适用范围](docs/SSOT.md) · [下载完整 ZIP](https://github.com/PMtfo/report-templates/archive/refs/heads/main.zip)
 
 ## 第一次用，直接发给 Agent
 
@@ -36,3 +36,13 @@ Windows 请换成 py -3。遇到错误先解释缺什么，不改系统设置。
 三类报告同在 `main` 下维护。子目录是独立入口，下载一次即可使用，无需切换 Git 分支。旧库中投放后的放量评估仍在投放模块。完整续报归因统一从收益模块进入，退款与兑换诊断统一从折损模块进入。
 
 演练数据均为合成样例。千川写作模板保留原公开版脱敏示例，正式使用须逐项替换。真实订单、业务映射、员工姓名、账户与广告 ID、原始报告和访问凭据留在受控工作区。
+
+## 四份报告共用一套图
+
+从仓库顶层运行，Python 3.9+ 即可，Windows 将 `python3` 换成 `py -3`。输出放在仓库旁边的新文件夹中。重复运行换一个名字。
+
+```sh
+python3 -B -X utf8 svg/render.py --demo --output "../报告配图01"
+```
+
+打开新目录中的 `图册.html`，可按报告筛选、查看示例数据、逐张下载 SVG。会得到投放 3 张、千川 3 张、腾讯 4 张、折损 8 张。每张图保留可选中的文字、窗口与来源。要改数据，按[输入格式和配图位置](svg/README.md)另存一份汇总。要改视觉，只改[公共主题](svg/theme.py)。[设计依据](docs/SSOT.md)说明了颜色、字体和验收要求。

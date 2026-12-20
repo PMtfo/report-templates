@@ -110,3 +110,13 @@ Agent 可用 `python3 -X utf8 scripts/start.py --outline` 生成只含标题的 
 | 只想再做一期 | 新建独立输出目录，更新目标和日期，重读映射表和数据截止点，按第 5 步再跑 |
 
 维护者可运行 `python3 -X utf8 -m unittest discover -s tests` 复测离线流程。
+
+## 试画本报告的图
+
+保持完整仓库结构，在本模块目录运行。仅需 Python 3.9+。Windows 使用 `py -3`。
+
+```sh
+python3 -B -X utf8 ../svg/render.py --input ../svg/examples/ad.json --output "../../ad-svg-01"
+```
+
+打开输出目录核对 `daily.svg`、`hours.svg`、`creative.svg`。核对 416 单、15,566 元和 37.42 元。这是独立的合成练习。账户摘要演练只有总数。缺日、时段或素材明细时，先补对应汇总，不能从总数反推分布。正式使用前按[公共 SVG 工具包](../svg/README.md)把汇总放到仓库外，目录已存在就换新名。若找不到 `render.py` 或 `theme.py`，请重新下载整个报告模板仓库。

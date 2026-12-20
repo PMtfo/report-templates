@@ -81,7 +81,7 @@ macOS / Linux
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-analysis.txt
-.venv/bin/python -c "import pandas,numpy,mpmath,matplotlib"
+.venv/bin/python -c "import pandas,numpy,mpmath"
 .venv/bin/python -X utf8 scripts/start.py --doctor
 ```
 
@@ -90,7 +90,7 @@ Windows PowerShell
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-analysis.txt
-.\.venv\Scripts\python.exe -c "import pandas,numpy,mpmath,matplotlib"
+.\.venv\Scripts\python.exe -c "import pandas,numpy,mpmath"
 .\.venv\Scripts\python.exe -X utf8 scripts/start.py --doctor
 ```
 
@@ -130,3 +130,13 @@ Agent 可用 `python3 -X utf8 scripts/start.py --outline` 生成只含标题的 
 | 只想再做一期 | 新建独立输出目录，更新目标和日期，重读映射表和数据截止点，按第 5 步再跑 |
 
 维护者可运行 `python3 -X utf8 -m unittest discover -s tests` 复测离线流程。
+
+## 试画本报告的图
+
+保持完整仓库结构，在本模块目录运行。仅需 Python 3.9+。Windows 使用 `py -3`。
+
+```sh
+python3 -B -X utf8 ../../svg/render.py --input ../../svg/examples/qianchuan.json --output "../../../qianchuan-svg-01"
+```
+
+打开输出目录核对 `funnel.svg`、`weights.svg`、`bridge.svg`。核对基准 24.20%、本期 18.56%、变化 -5.64pp。这是独立的合成练习。汇总演练未提供模型。没有共同样本或模型未收敛时跳过权重图，在 4.1 记录原因。正式使用前按[公共 SVG 工具包](../../svg/README.md)把汇总放到仓库外，目录已存在就换新名。若找不到 `render.py` 或 `theme.py`，请重新下载整个报告模板仓库。
