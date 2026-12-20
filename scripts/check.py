@@ -49,6 +49,9 @@ def check():
             for doc in (template,folder/"README.md",folder/"AGENTS.md",next((folder/"workflow").glob("*.md"))):
                 source=doc.read_text(encoding="utf-8")
                 for svg in (target/key).glob("*.svg"):
+                    # 折损审定稿只放六张图。其他两张留在工具包和操作说明中。
+                    if key=="loss" and doc==template and svg.name in {"states.svg", "d0.svg"}:
+                        continue
                     if svg.name not in source:
                         sys.exit(f"{doc} 缺少图位 {svg.name}")
     for key,base in MODULES.items():

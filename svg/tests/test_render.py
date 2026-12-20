@@ -73,6 +73,22 @@ class Charts(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     renderer.render(d)
 
+    def test_approved_loss_figures(self):
+        d = example("loss")
+        del d["states"], d["d0"]
+        charts = renderer.render(d)
+        self.assertEqual(set(charts), {"trend","heat","latency","chain","focus","contribution"})
+        self.assertIn("1 小时内 136 单", charts["latency"])
+        self.assertIn("24 小时内 257 单", charts["latency"])
+        self.assertIn("100.00%", charts["latency"])
+        d["timed_refunds"] += 1
+        with self.assertRaises(ValueError):
+            renderer.render(d)
+        del d["exchange_timing"], d["timed_refunds"]
+        old = renderer.render(d)
+        self.assertNotIn("latency", old)
+        self.assertIn("latency_d1", old)
+
     def test_one_day(self):
         d = example("loss")
         single = {k:d[k] for k in ["type", "period", "source", "cutoff"]}
