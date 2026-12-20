@@ -419,8 +419,36 @@ def focus(d):
     return f.finish("按支付小时排列。每行分母为该时段本组支付单。零单留空，局部异常需再用其他日期验证。")
 
 
+def exchange_timing(d):
+    """3.2 全期已兑退款。输入互斥档，不能复用两期 D1 主动退款的分母。"""
+    counts = d["exchange_timing"]
+    labels = ["5 分钟", "15 分钟", "30 分钟", "1 小时", "3 小时", "6 小时",
+              "12 小时", "24 小时", "2 天", "3 天", "7 天", "全部"]
+    require(isinstance(counts, list) and len(counts)==len(labels), "全期兑换时效需要 12 个互斥档")
+    n = number(d["timed_refunds"], low=1)
+    require(sum(number(x, high=n) for x in counts)==n, "全期时效分档合计与可计时已兑退款数不符")
+    hour, day = sum(counts[:4]), sum(counts[:8])
+    f = Figure(d, 916, "全期已兑换退款的累计时间分布",
+               f"精确计时 {n:,} 单    ·    1 小时内 {hour:,} 单（{pct(hour/n)}）"
+               f"    ·    24 小时内 {day:,} 单（{pct(day/n)}）")
+    for x, name in [(32,"兑换后经过时间"),(270,"累计占比"),(1050,"累计退款单"),(1300,"占比")]:
+        f.text(x, 163, name, 18, MUTED)
+    total = 0
+    for i, (label, count) in enumerate(zip(labels, counts)):
+        y = 210+i*51
+        total += count
+        f.text(32, y, label if i==11 else "≤"+label)
+        f.bar(270, y, 720*total/n, BLUE)
+        f.text(1050, y, f"{total:,}")
+        f.text(1300, y, pct(total/n), 20, INK, 600)
+    return f.finish("从实际兑换时刻起算。分母为全期有精确时间的已兑退款，含主动与被动。累计值不相加。")
+
+
 def loss_charts(d):
     charts = cohort(d) if "daily" in d else {}
+    if "exchange_timing" in d or "timed_refunds" in d:
+        require("exchange_timing" in d and "timed_refunds" in d, "请同时提供全期时效分档和计时总数")
+        charts["latency"] = exchange_timing(d)
     keys = {"states", "d0", "latency", "chain", "focus", "groups"}
     if not keys.intersection(d):
         require(charts, "缺少支付日或比较数据")
@@ -471,6 +499,9 @@ def loss_charts(d):
                 if "latency" in d:
                     bins = d["latency"][i]
                     require([sum(bins[:4]),sum(bins[4:])] == row[1:3], "主动退款首小时分组与时效不符")
+        if key == "latency" and "exchange_timing" in d:
+            # D1 主动退款只用于核对链路和填写表格，正文图已用全期数据。
+            continue
         if key == "latency":
             old, now = map(sum, groups)
             require(old and now, "没有可比的退款时效")
@@ -495,7 +526,7 @@ def loss_charts(d):
             color = MUTED if key == "latency" else (DOWN if bar > 0 else UP)
             f.bar(918+min(0, bar), y, abs(bar), color)
             f.text(1200, y, delta(v), 22, INK, 600)
-        charts[key] = f.finish(note)
+        charts["latency_d1" if key=="latency" else key] = f.finish(note)
     if "groups" in d:
         charts["contribution"] = contribution(d)
     if "focus" in d:
