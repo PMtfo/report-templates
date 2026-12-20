@@ -29,3 +29,13 @@ python3 -X utf8 scripts/start.py --csv "../../input/main.csv" --service "../../i
 | 没有 structure.csv | 检查起始 14 天每天是否有单、次日是否完整、是否有可分组列 |
 | 新目录已存在 | 换输出名。此前结果不会被覆盖 |
 | 飞书无法写入 | 保留本地草稿，向文档所有者核实编辑权限。不要向群里发送订单或改分享范围 |
+
+## 试画本报告的图
+
+保持完整仓库结构，在本模块目录运行。仅需 Python 3.9+。Windows 使用 `py -3`。
+
+```sh
+python3 -B -X utf8 ../svg/render.py --input ../svg/examples/loss.json --output "../../loss-svg-01"
+```
+
+打开输出目录核对 `trend.svg`、`heat.svg`、`states.svg`、`d0.svg`、`latency.svg`、`chain.svg`、`focus.svg`、`contribution.svg`。核对 D1 从 231/700 到 247/700，净变化 +2.29pp。这是独立的合成练习。原 CSV 命令直接生成趋势和热力图。其余图按数据条件选择。只有快照时保留构成表，不制作 D1 状态图。正式使用前按[公共 SVG 工具包](../svg/README.md)把汇总放到仓库外，目录已存在就换新名。若找不到 `render.py` 或 `theme.py`，请重新下载整个报告模板仓库。

@@ -50,3 +50,13 @@ python3 -X utf8 scripts/analyze.py --csv "../../../腾讯演练/synthetic.csv" -
 | 多订单、多标签、标记冲突 | 回到原表核实粒度。除已约定分层冲突外先停止，不自行保留首行 |
 | 无 SVG 或漏斗为 null | 两侧缺可比完课组或节点字段缺失。标明缺口，保留其他可验结果 |
 | 想写飞书 | 先请文档所有者明确对象、写入范围与授权，再按工具说明局部写入并回读 |
+
+## 试画本报告的图
+
+保持完整仓库结构，在本模块目录运行。仅需 Python 3.9+。Windows 使用 `py -3`。
+
+```sh
+python3 -B -X utf8 ../../svg/render.py --input ../../svg/examples/tencent.json --output "../../../tencent-svg-01"
+```
+
+打开输出目录核对 `accounts.svg`、`plans.svg`、`weights.svg`、`bridge.svg`。核对 22.80% 到 21.78%，基准 8 个账户期次、12 个计划期次。这是独立的合成练习。原分析命令直接产出可比的桥接图。账户、计划与权重另用已核对汇总生成。无模型时省略权重，空档留横杠。正式使用前按[公共 SVG 工具包](../../svg/README.md)把汇总放到仓库外，目录已存在就换新名。若找不到 `render.py` 或 `theme.py`，请重新下载整个报告模板仓库。

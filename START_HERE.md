@@ -42,3 +42,9 @@ Markdown 可在编辑器预览，SVG 可用浏览器打开。命令结束出现�
 > 请按 [项目与渠道] 的 [报告类型] 分析 [日期或开课期]，比较 [基准]。数据在 [受控目录]，截至 [完整日期]。先读模块规则，列字段、筛选和可比范围，复算总数后再分层。给出结论、证据、下一步验证和未能回答的问题。先交本地草稿和 SVG 到 [新目录]。
 
 [投放](ad-analysis-report/START_HERE.md) · [收益](profit-analysis-report/START_HERE.md) · [折损](loss-analysis-report/START_HERE.md)
+
+## 给报告配同一套图
+
+从仓库顶层运行 `python3 -B -X utf8 svg/render.py --demo --output "../报告演练图01"`。Windows 把 `python3` 换成 `py -3`。进入新目录，用 `图册.html` 浏览全套示例。先打开 `ad/daily.svg` 看缺日断线，再打开两份 `bridge.svg` 比较相同的起止柱、字体和差值标注。最后看 `loss/heat.svg` 的灰格。已有目录不会覆盖。
+
+[公共工具包](svg/README.md)列出输入字段和演练答案。模块演练和配图演练是两套独立合成数据。正式配图用自己的汇总，不能把练习图直接插到成稿。若缺中文字体，在有本地中文字体的设备复核。

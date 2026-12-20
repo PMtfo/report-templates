@@ -12,8 +12,18 @@ SSOT 指一项口径以哪份规则为准。下表给出可在公开库直接使
 | 腾讯续报 | project-data-ssot、微信小店-ssot、投放账户关系-ssot | 23995 的项目精确匹配优先。按直播间与账户有无分层是本模块业务约定，不能把无账户组再武断细分。仅对可归属投放做账户和计划诊断 |
 | 退款和兑换 | daily-report-field-ssot、exchange-weekly-report-ssot | 25761 统一退款与新版兑换状态闭合。三段退款占支付，条件退款率另列。只复用定义 |
 | 折损时序 | qianchuan-methodology-ssot、数据清洗-ssot | 先排支付和退款时间，再排履约。26871 未命中不能判为未服务 |
-| 图表 | 数据可视化-ssot、数据结论与报告-ssot | 比较要有同窗、基准、单位、样本及缺失说明。SVG 导入后回读数字、标签和图例，检查裁切和遮挡 |
+| 图表 | 数据可视化-ssot、数据分析图片-ssot、数据结论与报告-ssot | 比较要有同窗、基准、单位、样本及缺失说明。SVG 导入后回读数字、标签和图例，检查裁切和遮挡 |
 
 **模块正文**　[投放](../ad-analysis-report/ssot/01-投放分析-SSOT.md) · [千川](../profit-analysis-report/qianchuan/ssot/01-收益分析-SSOT.md) · [腾讯](../profit-analysis-report/tencent/ssot/01-scope.md) · [折损](../loss-analysis-report/ssot/口径.md)
 
 **版本维护**　投放从 [原公开版](https://github.com/PMtfo/ad-analysis-report/tree/04d42ade73ca4c265855ae00d2db056ccc05ddf6) 迁入，千川从 [原公开版](https://github.com/PMtfo/profit-analysis-report/tree/b9749158a720d2e0ec3e7afdbb86c38bc0dedfc8) 迁入。新规则在这里按模块维护。正式执行记录所用版本、映射版本、筛选与截止日期。共享口径变更时，比较受影响字段和样例，先复算再改对应模块与测试。若两种定义影响结论，标明差异并向口径负责人核实，保留不受影响的分析。
+
+## SVG 的共用设计
+
+| 依据 | 在报告模板中的落点 |
+|---|---|
+| 数据可视化 `2–5 | [主题](../svg/theme.py)固定三种主色、涨跌对色与五阶热力色。用数值、单位、符号、点形或分面再编码。 |
+| 数据分析图片 `4–8 | 本机字体栈、两档字重、等宽数字、低对比网格、同一内容边距，缺日断线。检查边界、图例和来源。 |
+| 数据结论与报告 `5 | 图题描述分析对象。先写结论，图与可复算表放在同一节。基准与观察窗一致。 |
+
+这里使用独立 SVG，按内容调节高度。[运行和验收](../svg/README.md)覆盖 SVG 本身。另需 HTML 看板或 PNG 卡片时，按对应的渲染与尺寸规范另行验收。

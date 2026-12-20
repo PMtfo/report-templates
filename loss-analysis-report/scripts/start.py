@@ -6,7 +6,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from charts import heat, trend
+from charts import charts
 from metrics import STEPS, DIMENSIONS, counted, daily, day, decomposition, load, rate, weekly
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -84,7 +84,11 @@ def main():
             lines.append(f"- {k}占支付比例变化 {delta:+.2f}pp。")
     else:
         lines.append("起始两周缺日或次日观察期不足，暂停周间比较。")
-    lines+=["","![支付队列](heat.svg)","","![每日趋势](trend.svg)","","## 校验",""]
+    images = charts(series, a.cutoff, demo)
+    for name in sorted(images, key=lambda key: not key.startswith("trend")):
+        caption = "每日趋势" if name.startswith("trend") else "支付队列"
+        lines.extend(["", f"![{caption}]({name}.svg)"])
+    lines+=["","## 校验",""]
     lines += [f"- {key} {v} 行" for key,v in ledger.items()]
     lines+=["","空格和横杠不补零。结构表按维度分别解释同一个差额。请逐项验证异常后再形成正式结论。"]
     doc="\n".join(lines)+"\n"
@@ -98,8 +102,7 @@ def main():
         out.mkdir(mode=0o700,parents=True,exist_ok=False)
     else:
         out=Path(tempfile.mkdtemp(prefix="loss-"))
-    for name,make in [("heat",heat),("trend",trend)]:
-        svg=make(series)
+    for name,svg in images.items():
         ET.fromstring(svg)
         (out/(name+".svg")).write_text(svg,encoding="utf-8")
     write_csv(out/"daily.csv",[["支付日","支付单",*["D"+str(i) if i is not None else "D14+新增" for i in STEPS]]]+

@@ -12,12 +12,12 @@ class InputError(ValueError):
 TITLE = "收益分析"
 FIRST = "# 1. 整体续报"
 HEADER = "开课日期,角色,有效订单,D13续报单".split(",")
-MODULES = ("pandas", "numpy", "mpmath", "matplotlib")
+MODULES = ("pandas", "numpy", "mpmath")
 MANUAL = (
     "项目负责人提供映射表和项目范围。确认可回读最新版本。",
     "工具管理员确认本人 BigData MCP 身份、Mario 9465 模板和预检脚本。",
     "分析负责人提供时间工具、四份口径、编排入口及归因引擎。",
-    "分析环境试导入四个包，试画中文图。在线交付另查编辑权限。",
+    "分析环境试导入三个分析包，使用公共 SVG 试画中文图。在线交付另查编辑权限。",
 )
 
 

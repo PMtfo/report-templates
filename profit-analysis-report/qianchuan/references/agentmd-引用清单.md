@@ -60,7 +60,7 @@
 | BigData MCP | `bigdata-mcp-server`（`sqlTemplate_*` / `adhoc_*`） | Mario 模板取数与下载 |
 | lark-cli | `lark-cli docs / sheets / drive / wiki` | 映射表、飞书文档、评论 |
 | cookie-store MCP | `cookie-store_get_cookies(domain=…)` | 内网登录态（不输出原文） |
-| python 栈 | pandas / numpy / mpmath / matplotlib | 分析与作图 |
+| python 栈 | pandas / numpy / mpmath / 公共 SVG | 分析与作图 |
 
 ## 6. 读取时机矩阵
 

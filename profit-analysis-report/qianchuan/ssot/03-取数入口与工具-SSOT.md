@@ -23,7 +23,7 @@ Mario SQL 模板 9465 ──► BigData MCP ──► CSV (convertToExcel=false)
    本地 pandas 分析  ◄──────────────  valid*.pkl
         │
         ├─► data-attribution-skill (shift-share / 漏斗)
-        ├─► matplotlib (权重图 / 桥接图)
+        ├─► 公共 SVG (漏斗 / 权重图 / 桥接图)
         └─► lark-cli docs +update ──► 飞书文档（block 级写入 + 回读）
 ```
 
@@ -123,7 +123,7 @@ lark-cli sheets +csv-get --spreadsheet-token <token> --sheet-id <千川 sheet_id
 | **lark-cli** | 读映射表、写飞书文档、评论 | `sheets +csv-get` / `docs +fetch --detail with-ids` / `docs +update --command block_replace\|block_insert_after\|block_move_after\|str_replace` / `drive +list-comments` `+add-reply` `+resolve-comment` | 写后必 `+fetch` 回读；**禁用 `overwrite`**（丢评论与用户改动）；单次 `block_replace` 后旧 block-id 失效 |
 | **data-attribution-skill** | shift-share 引擎 | `scripts/lib/attribution.py::build_funnel_data` → `calculate_attribution`；CLI `run_funnel_attribution.py` | fail-fast 契约 7 类；`Σ(total_effect)` 必须闭合 |
 | **renewal-analysis-skill** | 编排入口 | `~/Desktop/AI/数据分析/Skill/renewal-analysis-skill/SKILL.md` | 只定义顺序与每步读哪份口径 |
-| **matplotlib** | 权重图 / 桥接图 | 中文字体 `/System/Library/Fonts/Hiragino Sans GB.ttc`；负号用 ASCII `-`（U+2212 缺字形） | 保存前用 renderer 检查文本越界/重叠 |
+| **公共 SVG** | 课程漏斗、权重与桥接图 | `../../svg/render.py`，Python 标准库 | 统一主题，回读文字、数字和边界 |
 | **manifest-guard** | 写 SSOT 前后检查 | `manifest_guard.py --root <docs> --bounded --files <ssot>` | `--latest-requirement` 传摘要会与正文报 conflict（误报），判定 `latest_requirement_wins` 即可 |
 | **check_ssot_registry** | SSOT 四道登记 | `~/.pi/agent/scripts/check_ssot_registry.py --json` | 退出码 0 = 齐全 |
 | **cookie-store MCP** | 内网登录态 | `cookie-store_get_cookies(domain=…)` | 不把 cookie 原文输出或写入文档 |

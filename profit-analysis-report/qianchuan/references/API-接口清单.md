@@ -52,7 +52,7 @@
   <tr><th rowspan="2"><p>维度</p></th><th colspan="2"><p>订单数</p></th>…</tr>
   <tr><th><p>基准期</p></th><th><p>目标期</p></th>…</tr>
 </thead><tbody>…</tbody></table>
-<img path="@./权重图.png" caption="图 4.1 …"/>
+<!-- 4.1 单独导入已核验的 weights.svg 到获授权的画板 -->
 <blockquote><p>· 证明放这里</p></blockquote>
 ```
 
