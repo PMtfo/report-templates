@@ -16,7 +16,7 @@ SSOT 指一项口径以哪份规则为准。下表给出可在公开库直接使
 
 **模块正文**　[投放](../ad-analysis-report/ssot/01-投放分析-SSOT.md) · [千川](../profit-analysis-report/qianchuan/ssot/01-收益分析-SSOT.md) · [腾讯](../profit-analysis-report/tencent/ssot/01-scope.md) · [折损](../loss-analysis-report/ssot/口径.md)
 
-**版本维护**　投放从 [原公开版](https://github.com/PMtfo/ad-analysis-report/tree/04d42ade73ca4c265855ae00d2db056ccc05ddf6) 迁入，千川从 [原公开版](https://github.com/PMtfo/profit-analysis-report/tree/b9749158a720d2e0ec3e7afdbb86c38bc0dedfc8) 迁入。新规则在这里按模块维护。正式执行记录所用版本、映射版本、筛选与截止日期。共享口径变更时，比较受影响字段和样例，先复算再改对应模块与测试。若两种定义影响结论，标明差异并向口径负责人核实，保留不受影响的分析。
+**版本维护**　[投放分析](../ad-analysis-report/README.md) 和 [千川收益分析](../profit-analysis-report/qianchuan/README.md) 已迁入本仓库，原仓库的迁入版本分别为 `04d42ade73ca4c265855ae00d2db056ccc05ddf6` 和 `b9749158a720d2e0ec3e7afdbb86c38bc0dedfc8`。新规则在这里按模块维护。正式执行记录所用版本、映射版本、筛选与截止日期。共享口径变更时，比较受影响字段和样例，先复算再改对应模块与测试。若两种定义影响结论，标明差异并向口径负责人核实，保留不受影响的分析。
 
 ## SVG 的共用设计
 
